@@ -1,2 +1,75 @@
-# runtally-ci
-Audit GitHub Actions reruns and spot duplicate job timings. Rank jobs by time spent running alone. Read-only, zero dependencies, local CLI included.
+# RunTally CI Rerun Audit
+
+**Did GitHub Actions run that job twice? Which job ran alone the longest?**
+
+Get both answers in the GitHub job summary. Read one completed workflow run, including every attempt. No checkout, external dashboard, dependency install or write permission required. The action only calls the GitHub.com REST API.
+
+## Run locally right away
+
+With Node.js 22+, inspect a public workflow without signing in. The example uses a public VS Code run and works while GitHub retains it.
+
+    node local.cjs microsoft/vscode 49669195119 --public
+
+For private repositories, use GitHub CLI signed in to GitHub.com with read access to Actions.
+
+    node local.cjs OWNER/REPO RUN_ID > summary.md
+
+Replace both arguments. Use the numeric run ID from the Actions URL, or append the path to one complete GitHub job list JSON file with all attempts for offline use. The resulting Markdown may contain private job names and links.
+
+## Run inside GitHub Actions
+
+Save this as `.github/workflows/runtally.yml` on your default branch after the action is released. Open Actions → RunTally → Run workflow and paste the numeric run ID from the workflow URL.
+
+```yaml
+name: RunTally
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Completed workflow run ID from this repository
+        required: true
+        type: string
+permissions:
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: benjiidelpech-ctrl/runtally-ci@v1.0.0
+        with:
+          run-id: ${{ inputs.target }}
+```
+
+For routine checks, replace the trigger with this one and remove the entire `with` block. Replace `Build` with your workflow's exact name. Do not select the auditing workflow itself. Pin the action to the reviewed commit SHA for production use.
+
+```yaml
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+```
+
+## Example summary
+
+Synthetic build with two attempts. Tests finished before the second attempt was created. GitHub lists the same two successful time windows again with new job IDs.
+
+| Successful job sum | Repeated | Adjusted |
+|---:|---:|---:|
+| 00:15:19 | 00:06:50 | 00:08:29 |
+
+The integration tests ran for 5m 03s. They ran alone for 3m 16s. Inspect this step and its dependencies first. The summary links the earlier and later job records so you can verify the match.
+
+## How to interpret it
+
+- A copy requires a successful record on an earlier attempt with the same job name and identical nonzero start and end times. The later record must have been created after the interval ended. Ambiguous matches remain in the sum.
+- The calculation stays inside one run. A separate merge queue run can test a different commit and is never merged into the PR.
+- Solo time counts seconds when just one observed job ran within an attempt. A sweep across intervals includes failures. Skipped and unusable intervals are omitted. Missing data can inflate solo time.
+- Parallel work counts toward job sums. Check runner logs, the graph and billing data before inferring waste or avoidable delay.
+
+## Interface
+
+The optional `token` input defaults to the current job's GitHub token. The optional `run-id` defaults to the source ID of a workflow_run event. Requires GitHub.com and a runner supporting Node 24 actions. Maximum 10,000 job records per run. Incomplete pages stop the audit.
+
+Numeric outputs are `duplicate-count`, `duplicate-seconds`, `corrected-seconds` and `solo-seconds` (largest observed solo duration). All are informational. No approval or rerun is triggered.
+
+[GitHub job API](https://docs.github.com/en/rest/actions/workflow-jobs) · [Community report about rerun timestamps](https://github.com/orgs/community/discussions/161557)

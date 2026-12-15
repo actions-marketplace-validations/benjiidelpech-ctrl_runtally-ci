@@ -4,11 +4,15 @@
 
 Get both answers in the GitHub job summary. Read one completed workflow run, including every attempt. No checkout, external dashboard, dependency install or write permission required. The action only calls the GitHub.com REST API.
 
+[Explore four public rerun examples](https://runtally-ci.bdelpech.chatgpt.site/) · [See the Next.js job pairs](https://runtally-ci.bdelpech.chatgpt.site/cases/49665807778) · [Audit a VS Code run](https://runtally-ci.bdelpech.chatgpt.site/vscode)
+
+**When this helps.** Check your data source first. A dashboard summing successful jobs from every attempt (`filter=all`) can include the same intervals twice. GitHub's default `latest` response selects the most recent execution. RunTally cannot infer duplicate billing. The Action is free and works on its own.
+
 ## Run locally right away
 
-With Node.js 22+, inspect a public workflow without signing in. The example uses a public VS Code run and works while GitHub retains it.
+With Node.js 22+, inspect a public workflow without signing in. The example uses a public Next.js run and works while GitHub retains it.
 
-    node local.cjs microsoft/vscode 49669195119 --public
+    node local.cjs vercel/next.js 49665807778 --public
 
 For private repositories, use GitHub CLI signed in to GitHub.com with read access to Actions.
 
@@ -18,7 +22,7 @@ Replace both arguments. Use the numeric run ID from the Actions URL, or append t
 
 ## Run inside GitHub Actions
 
-Save this as `.github/workflows/runtally.yml` on your default branch after the action is released. Open Actions → RunTally → Run workflow and paste the numeric run ID from the workflow URL.
+Save this as `.github/workflows/runtally.yml` on your default branch. Open Actions → RunTally → Run workflow and paste the numeric run ID from the workflow URL.
 
 ```yaml
 name: RunTally

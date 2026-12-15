@@ -1,0 +1,37 @@
+name: Verify RunTally
+on:
+  push:
+    paths:
+      - '.github/workflows/verify.yml'
+      - '*.cjs'
+      - 'action.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Completed RunTally run ID
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm single-run accounting
+        run: |
+          node <<'NODE'
+          const {audit} = require('./audit.cjs');
+          const j={id:1,name:'build',started_at:'2026-01-01T10:00:00Z',completed_at:'2026-01-01T10:00:31Z',created_at:'2026-01-01T10:00:00Z',run_attempt:1,conclusion:'success'};
+          const result=audit(1,[j,{...j,id:2,run_attempt:2,created_at:'2026-01-01T10:02:00Z'}]);
+          if(result.excess!==31||result.clean!==31||result.solo[0].solo!==31) throw Error('Accounting failed');
+          NODE
+      - name: Inspect a completed run
+        if: github.event_name == 'workflow_dispatch'
+        uses: ./
+        with:
+          run-id: ${{ inputs.target }}

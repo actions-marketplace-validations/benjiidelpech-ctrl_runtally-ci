@@ -1,0 +1,26 @@
+name: RunTally CI Rerun Audit
+description: Detect duplicate GitHub Actions job timestamps across attempts and rank jobs by time spent running alone.
+branding:
+  icon: clock
+  color: blue
+inputs:
+  run-id:
+    description: Completed workflow run ID in this repository
+    required: false
+    default: ${{ github.event.workflow_run.id }}
+  token:
+    description: Repository token with actions read access
+    required: false
+    default: ${{ github.token }}
+outputs:
+  duplicate-count:
+    description: Repeated successful records with matching intervals ending before their creation
+  duplicate-seconds:
+    description: Successful job-seconds repeated in the sum
+  corrected-seconds:
+    description: Successful job-seconds after removing those repeats
+  solo-seconds:
+    description: Largest observed solo duration for one job
+runs:
+  using: node24
+  main: index.cjs

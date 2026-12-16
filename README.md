@@ -77,3 +77,8 @@ The optional `token` input defaults to the current job's GitHub token. The optio
 Numeric outputs are `duplicate-count`, `duplicate-seconds`, `corrected-seconds` and `solo-seconds` (largest observed solo duration). All are informational. No approval or rerun is triggered.
 
 [GitHub job API](https://docs.github.com/en/rest/actions/workflow-jobs) · [Community report about rerun timestamps](https://github.com/orgs/community/discussions/161557)
+
+
+## Working with Claude Code or Codex?
+
+If an agent reports a clean run, check the [previous GitHub Actions attempt](https://runtally-agents.bdelpech.chatgpt.site/github-actions-previous-attempt) before retrying. [RunTally Agents](https://runtally-agents.bdelpech.chatgpt.site/) is a separate companion with a free local JSONL checker and [VS Code extension](https://runtally-agents.bdelpech.chatgpt.site/#install). It shows whether a child tool returned a result. It never uploads the logs or restarts an agent.

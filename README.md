@@ -4,7 +4,22 @@
 
 Get both answers in the GitHub job summary. Read one completed workflow run, including every attempt. No checkout, external dashboard, dependency install or write permission required. The action only calls the GitHub.com REST API.
 
-[Explore four public rerun examples](https://runtally-ci.bdelpech.chatgpt.site/) · [See the Next.js job pairs](https://runtally-ci.bdelpech.chatgpt.site/cases/49665807778) · [Audit a VS Code run](https://runtally-ci.bdelpech.chatgpt.site/vscode)
+**[Inspect 77 repeated job intervals in a Next.js run](https://runtally-ci.bdelpech.chatgpt.site/cases/49665807778?src=github)** · [Install from GitHub Marketplace](https://github.com/marketplace/actions/runtally-ci-rerun-audit)
+
+### Check an example before installing
+
+In this Next.js run, adding every successful job across attempts counts **9 h 30 min 04 s** of job time twice. Compare the earlier and later job IDs and their timestamps. Parallel jobs overlap, so the sum can exceed the elapsed workflow time.
+
+| Public workflow | Matched intervals | Time repeated in the sum |
+| --- | ---: | ---: |
+| [CPython](https://runtally-ci.bdelpech.chatgpt.site/cases/49668238822?src=github) | 1 | 00:00:07 |
+| [Deno](https://runtally-ci.bdelpech.chatgpt.site/cases/49460152362?src=github) | 130 | 04:30:14 |
+| [Next.js](https://runtally-ci.bdelpech.chatgpt.site/cases/49665807778?src=github) | 77 | 09:30:04 |
+| [Airflow](https://runtally-ci.bdelpech.chatgpt.site/cases/49662941068?src=github) | 31 | 04:24:57 |
+
+[Read the sampling method and limits](https://runtally-ci.bdelpech.chatgpt.site/?src=github) · [See the VS Code example](https://runtally-ci.bdelpech.chatgpt.site/vscode?src=github)
+
+These projects are public examples. They have no affiliation with RunTally.
 
 **When this helps.** Check your data source first. A dashboard summing successful jobs from every attempt (`filter=all`) can include the same intervals twice. GitHub's default `latest` response selects the most recent execution. RunTally cannot infer duplicate billing. The Action is free and works on its own.
 
@@ -79,6 +94,12 @@ Numeric outputs are `duplicate-count`, `duplicate-seconds`, `corrected-seconds` 
 [GitHub job API](https://docs.github.com/en/rest/actions/workflow-jobs) · [Community report about rerun timestamps](https://github.com/orgs/community/discussions/161557)
 
 
+## Need to compare many workflow runs?
+
+The free Action and CLI cover one run at a time. [Preview the multi-run report](https://runtally-ci.bdelpech.chatgpt.site/demo?src=github) before deciding whether you need [RunTally CI Pro](https://runtally-ci.bdelpech.chatgpt.site/?src=github#pro) (US$9 once, single user). It adds a local report for up to 30 days and 1,000 completed runs, plus JSON export.
+
 ## Working with Claude Code or Codex?
+
+[Try the free subagent checker](https://runtally-agents.bdelpech.chatgpt.site/subagents?src=github) with three built-in examples. Select **Unconfirmed** and **Activity observed** to see how a missing child log differs from a recorded tool result. No login or upload is needed.
 
 If an agent reports a clean run, check the [previous GitHub Actions attempt](https://runtally-agents.bdelpech.chatgpt.site/github-actions-previous-attempt) before retrying. [RunTally Agents](https://runtally-agents.bdelpech.chatgpt.site/) is a separate companion with a free local JSONL checker and [VS Code extension](https://runtally-agents.bdelpech.chatgpt.site/#install). It shows whether a child tool returned a result. It never uploads the logs or restarts an agent.

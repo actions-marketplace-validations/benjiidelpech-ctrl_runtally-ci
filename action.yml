@@ -13,6 +13,8 @@ inputs:
     required: false
     default: ${{ github.token }}
 outputs:
+  decision:
+    description: adjust, keep or unknown. Numeric outputs are omitted for unknown.
   duplicate-count:
     description: Repeated successful records with matching intervals ending before their creation
   duplicate-seconds:

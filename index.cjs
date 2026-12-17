@@ -7,12 +7,19 @@ function label(s) {
 function summary(a,repo){
   const href='https://github.com/'+repo+'/actions/runs/'+a.runId;
   const job=id=>'[#'+id+']('+href+'/job/'+id+')';
-  let s=['## RunTally  ·  [Run '+a.runId+']('+href+')','',
+  if(a.decision==='unknown')return [
+    '## RunTally · Hold this total','',a.reasons.join(' '),
+    'Observed attempts · '+(a.attemptsSeen.join(', ')||'none')+'.',
+    'Check [the run]('+href+') and export all attempts. Leave the correction unknown if evidence is missing.',
+    'No corrected total or savings estimate issued.',''
+  ].join('\n');
+  const verdict=a.decision==='adjust'?'Report '+seconds(a.clean)+' instead of '+seconds(a.raw):'Keep '+seconds(a.raw)+' for the supplied jobs';
+  let s=['## RunTally · '+verdict,'','[Run '+a.runId+']('+href+') · Successful job time only. Parallel jobs overlap. Billing is separate.','',
     '**'+a.copies.length+' repeated intervals** across '+a.success+' successful job records. '+a.distinct+' repeated names with different times retained. '+a.ambiguous+' ambiguous records retained.','',
     '| Successful job time | Repeated time | Adjusted sum |','|---:|---:|---:|',
     '| '+seconds(a.raw)+' | '+seconds(a.excess)+' | '+seconds(a.clean)+' |','',
     'Sums include parallel jobs. They do not measure billed time or savings.'];
-  if(!a.seen) return '## RunTally · No job records\n\nGitHub returned no jobs for [this run]('+href+'). Timing is unknown. Check the run and retention period.\n';
+
   if(a.missing+a.excluded+a.noClock) s.push('','**Partial evidence** · '+a.missing+' unusable records, '+a.excluded+' uncertain intervals excluded from solo time, '+a.noClock+' missing creation times.');
   if(a.copies.length){
     s.push('','### Repeat evidence · longest five','','| Job | Earlier | Later | Same duration |','|---|---|---|---:|');
@@ -40,7 +47,7 @@ async function main(env=process.env, request=fetch){
   const id=env['INPUT_RUN-ID'];
   const a=await readRun(get,repo,id);
   fs.appendFileSync(env.GITHUB_STEP_SUMMARY,summary(a,repo));
-  const output={'duplicate-count':a.copies.length,'duplicate-seconds':a.excess,'corrected-seconds':a.clean,'solo-seconds':a.solo[0]?.solo||0};
+  const output=a.decision==='unknown'?{decision:'unknown'}:{decision:a.decision,'duplicate-count':a.copies.length,'duplicate-seconds':a.excess,'corrected-seconds':a.clean,'solo-seconds':a.solo[0]?.solo||0};
   fs.appendFileSync(env.GITHUB_OUTPUT,Object.entries(output).map(([k,v])=>k+'='+v+'\n').join(''));
   console.log('RunTally checked '+a.seen+' records. Open the job summary.');
 }

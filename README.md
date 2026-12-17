@@ -43,7 +43,15 @@ For private repositories, use GitHub CLI signed in to GitHub.com with read acces
 
 Replace both arguments. Use the numeric run ID from the Actions URL, or append the path to one complete GitHub job list JSON file with all attempts for offline use. The resulting Markdown may contain private job names and links.
 
+## When the result is uncertain
+
+Use `node local.cjs --public https://github.com/OWNER/REPO/actions/runs/RUN_ID` for a public run. RunTally compares the latest attempt with the job list. An offline export requires a JSON object with `total_count` and `jobs`. Include the latest `run_attempt` from the run metadata to detect a missing final attempt. Without it, you must check that the export actually covers every attempt.
+
+The CLI exits with 0 for a result or demo, 1 for invalid input or an API error and 2 when the evidence is insufficient. If it says “Hold this total”, fetch all attempts and check again. Do not treat missing data as zero.
+
 ## Run inside GitHub Actions
+
+The pinned v1.0.0 example predates the decision output and the incomplete-history guard. To use these safeguards, pin the reviewed commit from main instead.
 
 Save this as `.github/workflows/runtally.yml` on your default branch. Open Actions → RunTally → Run workflow and paste the numeric run ID from the workflow URL.
 
@@ -88,7 +96,7 @@ The integration tests ran for 5m 03s. They ran alone for 3m 16s. Inspect this st
 
 ## How to interpret it
 
-- A copy requires a successful record on an earlier attempt with the same job name and identical nonzero start and end times. The later record must have been created after the interval ended. Ambiguous matches remain in the sum.
+- A copy requires a successful record on an earlier attempt with the same job name and identical nonzero start and end times. The later record must have been created after the interval ended. Ambiguous evidence withholds the total.
 - The calculation stays inside one run. A separate merge queue run can test a different commit and is never merged into the PR.
 - Solo time counts seconds when just one observed job ran within an attempt. A sweep across intervals includes failures. Skipped and unusable intervals are omitted. Missing data can inflate solo time.
 - Parallel work counts toward job sums. Check runner logs, the graph and billing data before inferring waste or avoidable delay.
@@ -96,6 +104,8 @@ The integration tests ran for 5m 03s. They ran alone for 3m 16s. Inspect this st
 ## Interface
 
 The optional `token` input defaults to the current job's GitHub token. The optional `run-id` defaults to the source ID of a workflow_run event. Requires GitHub.com and a runner supporting Node 24 actions. Maximum 10,000 job records per run. Incomplete pages stop the audit.
+
+Read the decision output first. An unknown decision suppresses all numeric outputs. The Action can finish successfully while withholding a total.
 
 Numeric outputs are `duplicate-count`, `duplicate-seconds`, `corrected-seconds` and `solo-seconds` (largest observed solo duration). All are informational. No approval or rerun is triggered.
 

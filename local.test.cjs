@@ -28,3 +28,18 @@ test('unexpected options do not print a stack trace', () => {
     assert.doesNotMatch(output.stderr, /at Object\./);
   }
 });
+test('incomplete history with matching total_count is not a clean result',()=>{
+ const fs=require('node:fs'),os=require('node:os');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'jobs '));
+ try{
+  const file=path.join(dir,'sample.json');
+  function read(s){fs.writeFileSync(file,s);return cli('sample/project','23',file)}
+  for(const s of ['null','{','{"jobs":[],"total_count":1}']){
+   const p=read(s);assert.equal(p.status,1);assert.doesNotMatch(p.stderr,/TypeError|properties of null|SyntaxError/);
+  }
+  const job={run_id:23,id:500,run_attempt:2,name:'build',conclusion:'success',started_at:'2026-01-02T00:00:01Z',completed_at:'2026-01-02T00:00:21Z',created_at:'2026-01-02T00:00:00Z'};
+  for(const obj of [{total_count:1,jobs:[job]},{total_count:1,jobs:[{...job,run_attempt:1}],run_attempt:2},{total_count:0,jobs:[]}]){
+   const p=read(JSON.stringify(obj));assert.equal(p.status,2);assert.match(p.stdout,/Hold this total/);assert.doesNotMatch(p.stdout,/0 repeated intervals|Adjusted sum/);
+  }
+ }finally{fs.rmSync(dir,{recursive:true,force:true})}
+});

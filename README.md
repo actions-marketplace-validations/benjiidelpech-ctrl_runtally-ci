@@ -36,6 +36,7 @@ Try a check with the built-in numbers, then change them to match your run. These
 | A runner disappeared before step one | [Runner timeline](https://runtally-tools.bdelpech.chatgpt.site/arc-healer?via=github) | Pod loss, missing logs and active ownership |
 | The suite is green but a test went missing | [Compare test IDs](https://runtally-tools.bdelpech.chatgpt.site/ghosttests?via=github) | A new test can replace an old one without changing the count |
 | An agent keeps rerunning the same failed step | [Retry budget](https://runtally-tools.bdelpech.chatgpt.site/agent-guard?via=github) | Cost of the next attempt on the same revision |
+| Claude Code kept running after the tests passed | [Compare session and subagent logs](https://runtally-agents.bdelpech.chatgpt.site/claude-code-token-usage?src=github) | Try the free example with 12 successful calls in 19 seconds. Check whether a repeated command was intentional polling. Your logs stay local. |
 
 [Browse all 44 checks and guides](https://runtally-tools.bdelpech.chatgpt.site/?via=github#tools) · [Compare the two $9 Pro downloads](https://runtally-tools.bdelpech.chatgpt.site/?via=github#pro)
 

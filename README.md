@@ -25,7 +25,17 @@ These projects are public examples. They have no affiliation with RunTally.
 
 ### Before you optimize a slow workflow
 
-Use the [queue versus execution check](https://runtally-tools.bdelpech.chatgpt.site/chrono-ci/queue-time?via=github) to decide whether to investigate runners or job steps. If setup dominates, [include the cost of restoring and saving your cache](https://runtally-tools.bdelpech.chatgpt.site/ci-oee-doctor/cache?via=github). Both checks run in your browser with editable examples.
+Try a check with the built-in numbers, then change them to match your run. These tools run locally in your browser. No sign-in or log upload.
+
+| Symptom | Start here | What to check |
+| --- | --- | --- |
+| The workflow took 18 minutes but the runner worked for six | [Queue vs execution](https://runtally-tools.bdelpech.chatgpt.site/chrono-ci/queue-time?via=github) | Dependencies, approvals and available runners |
+| A cache hit still feels slow | [Net cache savings](https://runtally-tools.bdelpech.chatgpt.site/ci-oee-doctor/cache?via=github) | Restore and save overhead |
+| Tests dominate the PR wait | [Test sharding calculator](https://runtally-tools.bdelpech.chatgpt.site/chrono-ci/split-tests?via=github) | Setup on every runner and the slowest shard |
+| A green retry hides an earlier failure | [Previous attempt](https://runtally-tools.bdelpech.chatgpt.site/runtally-ci/previous-attempt?via=github) | First failed job and attempt number |
+| A runner disappeared before step one | [Runner timeline](https://runtally-tools.bdelpech.chatgpt.site/arc-healer?via=github) | Pod loss, missing logs and active ownership |
+| The suite is green but a test went missing | [Compare test IDs](https://runtally-tools.bdelpech.chatgpt.site/ghosttests?via=github) | A new test can replace an old one without changing the count |
+| An agent keeps rerunning the same failed step | [Retry budget](https://runtally-tools.bdelpech.chatgpt.site/agent-guard?via=github) | Cost of the next attempt on the same revision |
 
 [Browse all 44 checks and guides](https://runtally-tools.bdelpech.chatgpt.site/?via=github#tools) · [Compare the two $9 Pro downloads](https://runtally-tools.bdelpech.chatgpt.site/?via=github#pro)
 

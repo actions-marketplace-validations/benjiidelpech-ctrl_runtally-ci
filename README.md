@@ -1,8 +1,8 @@
 # RunTally CI Rerun Audit
 
-**Did GitHub Actions run that job twice? Which job ran alone the longest?**
+**Check for double-counted GitHub Actions minutes after a rerun.**
 
-Get both answers in the GitHub job summary. Read one completed workflow run, including every attempt. No checkout, external dashboard, dependency install or write permission required. The action only calls the GitHub.com REST API.
+The GitHub job summary shows the corrected sum and ranks jobs by time running alone. Read one completed workflow run, including every attempt. No checkout, external dashboard, dependency install or write permission required. The action only calls the GitHub.com REST API.
 
 **[Inspect 77 repeated job intervals in a Next.js run](https://runtally-ci.bdelpech.chatgpt.site/cases/49665807778?src=github)** · [Install from GitHub Marketplace](https://github.com/marketplace/actions/runtally-ci-rerun-audit)
 
@@ -22,6 +22,14 @@ In this Next.js run, adding every successful job across attempts counts **9 h 30
 These projects are public examples. They have no affiliation with RunTally.
 
 **When this helps.** Check your data source first. A dashboard summing successful jobs from every attempt (`filter=all`) can include the same intervals twice. GitHub's default `latest` response selects the most recent execution. RunTally cannot infer duplicate billing. The Action is free and works on its own.
+
+## Try the offline CLI
+[Download the free ZIP](https://runtally-ci.bdelpech.chatgpt.site/free) and unzip it, or use this repository. From the project folder with Node.js 22 or later, run
+
+    node local.cjs --demo
+    node local.cjs --help
+
+The demo uses a saved CPython run. One repeated interval changes the total from 21 to 14 job-seconds. It needs no GitHub token or network access. The difference is a correction to the report. It does not imply a billing error.
 
 ## Run locally right away
 

@@ -6,6 +6,8 @@ The GitHub job summary shows the corrected sum and ranks jobs by time running al
 
 **[Inspect 77 repeated job intervals in a Next.js run](https://runtally-ci.bdelpech.chatgpt.site/cases/49665807778?src=github)** · [Install from GitHub Marketplace](https://github.com/marketplace/actions/runtally-ci-rerun-audit)
 
+Checking **one workflow run**? Use the free Action below. Comparing **a month of runs**? [Open the interactive multi-run report](https://runtally-ci.bdelpech.chatgpt.site/demo?src=github) and select **Repeat evidence** to compare the job timestamps. The sample uses synthetic data. The local report covers up to 30 days and 1,000 completed runs and includes JSON export. [CI Pro](https://runtally-ci.bdelpech.chatgpt.site/?src=github#pro) generates the report locally for US$9 once.
+
 ### Check an example before installing
 
 In this Next.js run, adding every successful job across attempts counts **9 h 30 min 04 s** of job time twice. Compare the earlier and later job IDs and their timestamps. Parallel jobs overlap, so the sum can exceed the elapsed workflow time.
@@ -129,12 +131,10 @@ Numeric outputs are `duplicate-count`, `duplicate-seconds`, `corrected-seconds` 
 [GitHub job API](https://docs.github.com/en/rest/actions/workflow-jobs) · [Community report about rerun timestamps](https://github.com/orgs/community/discussions/161557)
 
 
-## Need to compare many workflow runs?
-
-The free Action and CLI cover one run at a time. [Preview the multi-run report](https://runtally-ci.bdelpech.chatgpt.site/demo?src=github) before deciding whether you need [RunTally CI Pro](https://runtally-ci.bdelpech.chatgpt.site/?src=github#pro) (US$9 once, single user). It adds a local report for up to 30 days and 1,000 completed runs, plus JSON export.
-
 ## Working with Claude Code or Codex?
 
 [Try the free subagent checker](https://runtally-agents.bdelpech.chatgpt.site/subagents?src=github) with three built-in examples. Select **Unconfirmed** and **Activity observed** to see how a missing child log differs from a recorded tool result. No login or upload is needed.
+
+[Open the eight-session sample report](https://runtally-agents.bdelpech.chatgpt.site/report?src=github). In this synthetic example, the folder scan found one launch error, two unconfirmed delegations and five with tool activity. The eight individual free checks showed the same results. [Agents Pro](https://runtally-agents.bdelpech.chatgpt.site/subagents?src=github#pro) scans a folder and saves the evidence as a local HTML file for US$9 once. It is sold separately.
 
 If an agent reports a clean run, check the [previous GitHub Actions attempt](https://runtally-agents.bdelpech.chatgpt.site/github-actions-previous-attempt) before retrying. [RunTally Agents](https://runtally-agents.bdelpech.chatgpt.site/) is a separate companion with a free local JSONL checker and [VS Code extension](https://runtally-agents.bdelpech.chatgpt.site/#install). It shows whether a child tool returned a result. It never uploads the logs or restarts an agent.

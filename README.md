@@ -23,6 +23,12 @@ These projects are public examples. They have no affiliation with RunTally.
 
 **When this helps.** Check your data source first. A dashboard summing successful jobs from every attempt (`filter=all`) can include the same intervals twice. GitHub's default `latest` response selects the most recent execution. RunTally cannot infer duplicate billing. The Action is free and works on its own.
 
+### Before you optimize a slow workflow
+
+Use the [queue versus execution check](https://runtally-tools.bdelpech.chatgpt.site/chrono-ci/queue-time?via=github) to decide whether to investigate runners or job steps. If setup dominates, [include the cost of restoring and saving your cache](https://runtally-tools.bdelpech.chatgpt.site/ci-oee-doctor/cache?via=github). Both checks run in your browser with editable examples.
+
+[Browse all 44 checks and guides](https://runtally-tools.bdelpech.chatgpt.site/?via=github#tools) · [Compare the two $9 Pro downloads](https://runtally-tools.bdelpech.chatgpt.site/?via=github#pro)
+
 ## Try the offline CLI
 [Download the free ZIP](https://runtally-ci.bdelpech.chatgpt.site/free) and unzip it, or use this repository. From the project folder with Node.js 22 or later, run
 

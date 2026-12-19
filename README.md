@@ -6,7 +6,7 @@ The GitHub job summary shows the corrected sum and ranks jobs by time running al
 
 **[Inspect 77 repeated job intervals in a Next.js run](https://runtally-ci.bdelpech.chatgpt.site/cases/49665807778?src=github)** · [Install from GitHub Marketplace](https://github.com/marketplace/actions/runtally-ci-rerun-audit)
 
-Checking **one workflow run**? Use the free Action below. Comparing **a month of runs**? [Open the interactive multi-run report](https://runtally-ci.bdelpech.chatgpt.site/demo?src=github) and select **Repeat evidence** to compare the job timestamps. The sample uses synthetic data. The local report covers up to 30 days and 1,000 completed runs and includes JSON export. [CI Pro](https://runtally-ci.bdelpech.chatgpt.site/?src=github#pro) generates the report locally for US$9 once.
+Checking **one workflow run**? Use the free Action below. Comparing **a month of runs**? [Open the interactive multi-run report](https://runtally-ci.bdelpech.chatgpt.site/demo?src=github) and select **Repeat evidence** to compare the job timestamps. The sample uses synthetic data. The local report covers up to 30 days and 1,000 completed runs and includes JSON export. [CI Pro](https://github.com/benjiidelpech-ctrl/runtally-ci-pro) does the same check across 30 days of runs, for US$9 once.
 
 ### Check an example before installing
 
